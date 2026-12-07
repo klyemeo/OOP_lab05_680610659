@@ -3,4 +3,5 @@ public interface Accessories {
     public double getDecost() ;
     public int getLevel();
     public String getName();
+    public void levelUp() ;
 }

@@ -24,6 +24,7 @@ public abstract class BaseCharacter implements Character{
     public void levelUp(){
         level++ ;
         hp = getMaxHp();
+        stamina = getMaxStamina();
     }
     public double getHp(){
         return hp  ;
@@ -40,12 +41,15 @@ public abstract class BaseCharacter implements Character{
     public double earnCoin(double amount){
         return coin += amount ;
     }
-    public boolean useStamina(double amount){
-        if(stamina >= amount){
-            stamina -= amount ;
-            return true ;
+    public boolean useStamina(double amount) {
+        if (this.equip != null) {
+            amount *= (1 - equip.getDecost() / 100.0); // ลดต้นทุนก่อน
         }
-        return false ;
+        if (stamina >= amount) {
+            stamina -= amount;
+            return true;
+        }
+        return false;
     }
 
     public void equip(Accessories accessories) {

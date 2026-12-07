@@ -20,4 +20,8 @@ public abstract class BaseAccessories implements Accessories{
     public String getName(){
         return name ;
     }
+
+    public void levelUp(){
+         level++ ;
+    }
 }
